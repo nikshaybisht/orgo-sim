@@ -1,0 +1,4 @@
+rdkit
+py2opsin
+requests
+pytest

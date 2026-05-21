@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated output (regenerated on every run)
+outputs/
+cache/
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db

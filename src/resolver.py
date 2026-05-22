@@ -18,10 +18,47 @@ import requests
 from rdkit import Chem, rdBase
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
+# Common lab abbreviations -> a name OPSIN & PubChem know. Mapping to a NAME
+# (not a SMILES) keeps the two-source crosscheck working. PubChem fails on bare
+# "DCM" (too ambiguous an acronym), so this table fills that gap and makes the
+# usual solvents/reagents fast and deterministic.
+_ABBREVIATIONS = {
+    "dcm": "dichloromethane",
+    "dce": "1,2-dichloroethane",
+    "chcl3": "chloroform",
+    "ccl4": "tetrachloromethane",
+    "thf": "tetrahydrofuran",
+    "dmso": "dimethyl sulfoxide",
+    "dmf": "N,N-dimethylformamide",
+    "dmac": "N,N-dimethylacetamide",
+    "nmp": "1-methylpyrrolidin-2-one",
+    "meoh": "methanol",
+    "etoh": "ethanol",
+    "ipa": "propan-2-ol",
+    "acn": "acetonitrile",
+    "mecn": "acetonitrile",
+    "acoh": "acetic acid",
+    "ac2o": "acetic anhydride",
+    "tfa": "trifluoroacetic acid",
+    "et2o": "diethyl ether",
+    "etoac": "ethyl acetate",
+    "et3n": "triethylamine",
+    "dipea": "N,N-diisopropylethylamine",
+    "dme": "1,2-dimethoxyethane",
+    "dioxane": "1,4-dioxane",
+    "tol": "toluene",
+}
+
+
+def expand_abbreviation(query: str) -> str:
+    """Map a common lab abbreviation (DCM, THF, ...) to its full name, or return
+    `query` unchanged if it isn't a known abbreviation."""
+    return _ABBREVIATIONS.get(query.strip().lower(), query)
+
 
 def to_mol(text: str) -> Chem.Mol:
     """Resolve a name or SMILES string to a standardized RDKit molecule."""
-    text = text.strip()
+    text = expand_abbreviation(text.strip())
 
     # Step 1: try SMILES first. If RDKit parses it, it WAS a SMILES.
     # BlockLogs hushes RDKit's "SMILES Parse Error" noise - a failed parse

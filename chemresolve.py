@@ -140,7 +140,7 @@ def interactive() -> None:
     print(BANNER)
     while True:
         try:
-            query = input("Enter molecule name / SMILES:\n> ").strip()
+            query = _strip_bom(input("Enter molecule name / SMILES:\n> ")).strip()
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye.")
             return
@@ -157,7 +157,7 @@ def interactive() -> None:
         process_molecule(query)
 
         try:
-            again = input("\n------------------------------------\nSearch another molecule? [y/n]\n> ").strip().lower()
+            again = _strip_bom(input("\n------------------------------------\nSearch another molecule? [y/n]\n> ")).strip().lower()
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye.")
             return

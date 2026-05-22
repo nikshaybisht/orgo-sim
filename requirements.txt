@@ -2,3 +2,6 @@ rdkit
 py2opsin
 requests
 pytest
+py3Dmol
+Pillow
+matplotlib

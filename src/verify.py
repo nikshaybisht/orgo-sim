@@ -97,11 +97,19 @@ def _identity(smiles: str | None) -> Identity | None:
 
 
 def verify(name: str) -> VerificationResult:
-    """Crosscheck `name` across OPSIN and PubChem and return a verdict."""
-    opsin = _identity(_from_opsin(name))
-    record = pubchem_lookup(name)
-    pubchem = _identity(record["smiles"]) if record else None
-    cid = record["cid"] if record else None
+    """Crosscheck `name` across OPSIN and PubChem (fetches both, then compares)."""
+    return verdict(name, _from_opsin(name), pubchem_lookup(name))
+
+
+def verdict(name: str, opsin_smiles, pubchem_record) -> VerificationResult:
+    """Build a verdict from ALREADY-FETCHED OPSIN SMILES + PubChem record.
+
+    Separated from verify() so callers that already resolved the molecule (the
+    pipeline) don't pay for a second OPSIN/PubChem round-trip.
+    """
+    opsin = _identity(opsin_smiles)
+    pubchem = _identity(pubchem_record["smiles"]) if pubchem_record else None
+    cid = pubchem_record["cid"] if pubchem_record else None
 
     # Couldn't resolve from either source.
     if opsin is None and pubchem is None:

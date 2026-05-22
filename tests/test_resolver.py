@@ -33,6 +33,14 @@ def test_bogus_input_raises():
         to_mol("not_a_real_molecule_xyz")
 
 
+def test_abbreviation_dcm():
+    from rdkit.Chem import rdMolDescriptors
+
+    from src.resolver import expand_abbreviation
+    assert expand_abbreviation("DCM") == "dichloromethane"
+    assert rdMolDescriptors.CalcMolFormula(to_mol("DCM")) == "CH2Cl2"
+
+
 def test_render_png(tmp_path):
     out = os.path.join(str(tmp_path), "caffeine.png")
     renderer.render_png(to_mol("caffeine"), out)

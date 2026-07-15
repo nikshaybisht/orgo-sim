@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from rdkit import Chem, rdBase
 from rdkit.Chem import rdMolDescriptors
 
-from src.resolver import _from_opsin, pubchem_lookup
+from chemresolve.resolver import _from_opsin, pubchem_lookup
 
 # Atomic numbers of non-metals + metalloids. Anything outside this set we treat
 # as a metal, so organometallics route to special handling instead of being

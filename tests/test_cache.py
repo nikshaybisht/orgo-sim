@@ -2,7 +2,7 @@
 
 import os
 
-from src import cache
+from chemresolve import cache
 
 
 def test_cache_roundtrip_and_case_insensitive(tmp_path):

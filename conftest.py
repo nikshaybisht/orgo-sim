@@ -1,3 +1,8 @@
-"""Pytest sees this at the project root and adds the root to sys.path,
-so tests can `from src import ...` regardless of where pytest is invoked.
-"""
+"""Make src/ importable for tests without an editable install."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))

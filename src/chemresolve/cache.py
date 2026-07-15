@@ -12,9 +12,14 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 
-# cache/molecules.sqlite lives next to the project root (parent of src/).
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_DB = os.path.join(_PROJECT_ROOT, "cache", "molecules.sqlite")
+# Default cache: ./cache under the working directory (not site-packages).
+# Override with CHEMRESOLVE_CACHE if you want a fixed path.
+def _default_db() -> str:
+    env = os.environ.get("CHEMRESOLVE_CACHE")
+    if env:
+        return env
+    return os.path.join(os.getcwd(), "cache", "molecules.sqlite")
+
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS molecules (
@@ -32,15 +37,16 @@ def _key(query: str) -> str:
     return query.strip().lower()
 
 
-def _connect(db_path: str = DEFAULT_DB) -> sqlite3.Connection:
-    os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
-    conn = sqlite3.connect(db_path)
+def _connect(db_path: str | None = None) -> sqlite3.Connection:
+    path = db_path or _default_db()
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute(_SCHEMA)
     return conn
 
 
-def get(query: str, db_path: str = DEFAULT_DB) -> dict | None:
+def get(query: str, db_path: str | None = None) -> dict | None:
     """Return the cached record for `query`, or None on a miss."""
     with _connect(db_path) as conn:
         row = conn.execute(
@@ -55,7 +61,7 @@ def put(
     formula: str | None,
     cid: int | None,
     verification_status: str,
-    db_path: str = DEFAULT_DB,
+    db_path: str | None = None,
 ) -> None:
     """Insert or update the cached record for `query`."""
     with _connect(db_path) as conn:
@@ -74,7 +80,7 @@ def put(
         )
 
 
-def clear(db_path: str = DEFAULT_DB) -> None:
+def clear(db_path: str | None = None) -> None:
     """Empty the cache (used by tests)."""
     with _connect(db_path) as conn:
         conn.execute("DELETE FROM molecules")

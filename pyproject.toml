@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemresolve"
+version = "0.1.0"
+description = "Resolve a chemical name or SMILES to a verified structure, descriptors, and report (OPSIN vs PubChem)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "Nikshay Bisht" }]
+keywords = [
+  "chemistry",
+  "cheminformatics",
+  "rdkit",
+  "pubchem",
+  "opsin",
+  "smiles",
+  "molecules",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+  "rdkit>=2024.3.1",
+  "py2opsin>=1.0.0",
+  "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.urls]
+Homepage = "https://github.com/nikshaybisht/orgo-sim"
+Repository = "https://github.com/nikshaybisht/orgo-sim"
+Issues = "https://github.com/nikshaybisht/orgo-sim/issues"
+
+[project.scripts]
+chemresolve = "chemresolve.cli:entry"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

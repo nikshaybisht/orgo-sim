@@ -1,7 +1,7 @@
 """pytest suite for descriptor extraction (Chunk 3)."""
 
-from src import descriptors
-from src.resolver import to_mol
+from chemresolve import descriptors
+from chemresolve.resolver import to_mol
 
 
 def test_caffeine_descriptors():

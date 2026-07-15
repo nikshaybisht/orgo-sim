@@ -1,13 +1,32 @@
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Generated output (regenerated on every run)
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ChemResolve runtime
 outputs/
 cache/
 *.sqlite
 
-# OS
+# Env / secrets
+.env
+.env.*
+
+# OS / editor
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/

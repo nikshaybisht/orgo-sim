@@ -16,9 +16,9 @@ import sys
 
 from rdkit import Chem, rdBase
 
-from src import cache, descriptors, renderer, report, resolver, verify
+from chemresolve import cache, descriptors, renderer, report, resolver, verify
 
-OUTPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs")
+OUTPUTS = os.path.join(os.getcwd(), "outputs")
 
 BANNER = (
     "========================================\n"
@@ -201,5 +201,10 @@ def main(argv: list[str]) -> None:
         process_molecule(argv[0])
 
 
-if __name__ == "__main__":
+def entry() -> None:
+    """Console script entry (setuptools)."""
     main(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    entry()

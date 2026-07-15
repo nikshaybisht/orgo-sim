@@ -25,8 +25,8 @@ from rdkit.Chem import rdMolDescriptors
 # Make the project root importable when pytest runs from anywhere.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.resolver import to_mol  # noqa: E402
-from src.verify import verify, FAIL  # noqa: E402
+from chemresolve.resolver import to_mol  # noqa: E402
+from chemresolve.verify import verify, FAIL  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(_HERE, "reference_molecules.csv"), newline="") as _fh:

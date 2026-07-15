@@ -1,4 +1,10 @@
-rdkit
-py2opsin
-requests
-pytest
+# ChemResolve v0.1.0
+# Prefer:  pip install -e ".[dev]"
+#
+# OPSIN (via py2opsin) needs a Java JRE 11+ on PATH for name resolution offline.
+# Without Java, SMILES still work; names fall back to PubChem (needs network).
+
+rdkit>=2024.3.1
+py2opsin>=1.0.0
+requests>=2.31,<3
+pytest>=8,<10

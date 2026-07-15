@@ -6,7 +6,7 @@ MOLECULE REPORT block the user sees.
 
 from __future__ import annotations
 
-from src.descriptors import MoleculeDescriptors
+from chemresolve.descriptors import MoleculeDescriptors
 
 _BAR = "=" * 40
 

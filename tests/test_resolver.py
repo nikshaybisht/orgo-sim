@@ -5,8 +5,8 @@ import os
 import pytest
 from rdkit import Chem
 
-from src import renderer
-from src.resolver import to_mol
+from chemresolve import renderer
+from chemresolve.resolver import to_mol
 
 
 def test_resolves_name():
